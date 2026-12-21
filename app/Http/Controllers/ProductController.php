@@ -8,6 +8,14 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
+    public function __construct()
+    {
+        // Membatasi agar HANYA Role Admin yang bisa mengeksekusi operasi penulisan data.
+        // User biasa (Role: user) masih bisa mengakses index dan show (karena tidak dimasukkan ke dalam only).
+        $this->middleware('role:admin')->only(['create', 'store', 'edit', 'update', 'destroy']);
+    }
+
+    // Biarkan method index(), create(), store(), show(), edit(), update(), destroy() di bawahnya tetap ada
     public function index()
     {
         $products = Product::with('category')->get();
